@@ -1,0 +1,20 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor junk
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local memory file
+# Each user adds their own MEMORY.md when they set up their workspace.
+# It's not part of the kit and shouldn't be committed.
+MEMORY.md
+
+# Node / package junk in case anyone forks and adds tooling
+node_modules/
+.env
+.env.local
