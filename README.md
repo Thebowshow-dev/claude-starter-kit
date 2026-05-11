@@ -9,7 +9,7 @@ Built by [Josh Bowman](https://www.linkedin.com/in/josh-bowman-product/) after m
 Three things, in order:
 
 1. **Personal Preferences.** You tell Claude who you are once, in your Claude account settings. It then talks to you like a person who knows you, not a generic AI assistant.
-2. **A workspace structure.** One flat folder layout with a single `CLAUDE.md` index file. Your AI reads the index, knows where to look, and gets to work. No 15-folder maze.
+2. **A workspace structure.** One flat *instruction* layer: a single `CLAUDE.md` at the root, a single `MEMORY.md`, no scattered config files in every subfolder. Content folders inside `Projects/`, `Areas/`, `Resources/` can nest as deep as your work actually needs. The trap is building a parallel instruction hierarchy. The rule is one place where the AI gets its rules from.
 3. **The RPI workflow.** Research, Plan, Implement (and Validate if the stakes are high). You stop telling Claude to "just go build it" and start handing it a researched, reviewed plan. Output quality goes up. Rework drops.
 
 That's the whole system. If you do research-heavy work and need a real knowledge base, there's a fourth thing about adding Obsidian or Notion. Most people don't need it. See [04-when-you-need-a-vault.md](./04-when-you-need-a-vault.md) before you build something fancy.
@@ -56,7 +56,7 @@ claude-starter-kit/
 
 The RPI workflow is borrowed from [HumanLayer's Claude Code commands](https://github.com/humanlayer/humanlayer/tree/main/.claude/commands), which are the gold standard for software engineers using Claude Code. I'm a product manager, not an engineer, so I adapted them for Cowork and for work that isn't all code. If you're a developer using Claude Code, go pull HumanLayer's full versions, they have machinery (Linear integration, GitHub permalinks, codebase agents) that I stripped out for general use.
 
-The PARA folder structure is from [Tiago Forte's Building a Second Brain](https://fortelabs.com/blog/para/). The "flat over deep" research backing it is in Karl Voit's [Don't Do Complex Folder Hierarchies](https://karl-voit.at/2020/01/20/Folder-Hierarchies/) and NN/G's hierarchy research. I didn't invent any of this. I just put it in an order that works.
+The PARA folder structure is from [Tiago Forte's Building a Second Brain](https://fortelabs.com/blog/para/). The "flat over deep" research backing it is in Karl Voit's [Don't Do Complex Folder Hierarchies](https://karl-voit.at/2020/01/20/Folder-Hierarchies/) and NN/G's hierarchy research. I didn't invent any of this. I put it in an order that works for me and stripped out what I don't use.
 
 ## Make it yours
 
@@ -65,11 +65,12 @@ This kit is opinionated, not rigid. The opinions are mine, the work is yours. Th
 - Edit the knowledge routing table in your `CLAUDE.md` to match the folders you actually use.
 - Add a "Quick Context" section so Claude knows what you do, who you work with, what tools you use.
 - Start `MEMORY.md` empty. Let it fill up when you tell Claude to remember something.
-- Resist the urge to add subfolders. Seriously. That's how I ended up with 15 of them.
+- Resist the urge to scatter *instruction files* through your workspace. Your content can nest however the work demands. The AI only needs one `CLAUDE.md` and one `MEMORY.md` at the root. Once you start adding configs in every subfolder, you're back in Architecture Cosplay.
 
 ## Updates
 
 - **2026-05-10:** Initial release. Includes Validate as an optional fourth RPI step.
+- **2026-05-11 (v1.1):** Clarified the flat/deep rule. "Flat" applies to the instruction layer (one CLAUDE.md, one MEMORY.md, no scattered configs). Content folders can nest as deep as your work demands. Several friends caught the original phrasing on its first read and asked "why is it making hierarchies"; this update closes that gap.
 
 ---
 
